@@ -96,13 +96,13 @@ builder.Services.AddTransient<AuthFilter>();
 // builder.Services.AddSerilog();
 
 var app = builder.Build();
-// using (var scope = app.Services.CreateScope())
-// {
-//     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
-//     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<Role>>();
-//     await RoleSeeder.SeedAsync(roleManager);
-//     await UserSeeder.SeedAsync(userManager);
-// }
+using (var scope = app.Services.CreateScope())
+{
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<Role>>();
+    await RoleSeeder.SeedAsync(roleManager);
+    await UserSeeder.SeedAsync(userManager);
+}
 
 
 // Configure the HTTP request pipeline.

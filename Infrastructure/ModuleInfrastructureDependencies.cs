@@ -1,11 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-// using Data.Entities.Views;
 using Infrastructure.Abstracts;
-// using Infrastructure.Abstracts.Procedures;
 using Infrastructure.Abstracts.Views;
 using Infrastructure.InfrastructureBases;
 using Infrastructure.Repositories;
-
 
 namespace Infrastructure
 {
@@ -13,18 +10,17 @@ namespace Infrastructure
     {
         public static IServiceCollection AddInfrastructureDependencies(this IServiceCollection services)
         {
+            // Existing
             services.AddTransient<IStudentRepository, StudentRepository>();
-
             services.AddTransient<IRefreshTokenRepository, RefreshTokenRepository>();
             services.AddTransient<IChildProfileRepository, ChildProfileRepository>();
-         //   services.AddTransient<ICurrentUserService, CurrentUserService>();
             services.AddTransient(typeof(IGenericRepositoryAsync<>), typeof(GenericRepositoryAsync<>));
 
-            // //views
-
-            // //Procedure
-
-            //functions
+            // Community Repositories
+            services.AddTransient<ICommunityPostRepository, CommunityPostRepository>();
+            services.AddTransient<ICommunityCommentRepository, CommunityCommentRepository>();
+            services.AddTransient<ICommunityReactionRepository, CommunityReactionRepository>();
+            services.AddTransient<ICommunityReportRepository, CommunityReportRepository>();
 
             return services;
         }

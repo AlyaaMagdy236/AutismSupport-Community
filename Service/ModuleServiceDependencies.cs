@@ -10,6 +10,7 @@ namespace Service
     {
         public static IServiceCollection AddServiceDependencies(this IServiceCollection services)
         {
+            // Existing services
             services.AddTransient<IStudentService, StudentService>();
             services.AddTransient<IAuthenticationService, AuthenticationService>();
             services.AddTransient<IAuthorizationService, AuthorizationService>();
@@ -18,6 +19,13 @@ namespace Service
             services.AddTransient<IFileService, FileService>();
             services.AddTransient<ICurrentUserService, CurrentUserService>();
             services.AddTransient<IChildService, ChildService>();
+
+            // Community Services
+            services.AddTransient<ICommunityPostService, CommunityPostService>();
+            services.AddTransient<ICommunityCommentService, CommunityCommentService>();
+            services.AddTransient<ICommunityReactionService, CommunityReactionService>();
+            services.AddTransient<ICommunityReportService, CommunityReportService>();
+
             return services;
         }
     }
